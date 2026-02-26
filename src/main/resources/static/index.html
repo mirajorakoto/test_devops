@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Connexion PostgreSQL</title>
+</head>
+<body>
+    <h1>Test Connexion PostgreSQL Local</h1>
+    <button onclick="testerConnexion()">Tester la connexion</button>
+    <p id="resultat"></p>
+
+    <script>
+        function testerConnexion() {
+            fetch('/test-connexion')
+                .then(response => response.text())
+                .then(data => document.getElementById('resultat').innerText = data)
+                .catch(err => document.getElementById('resultat').innerText = err);
+        }
+    </script>
+</body>
+</html>
